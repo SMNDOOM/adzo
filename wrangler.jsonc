@@ -1,0 +1,18 @@
+{
+  "name": "adzo",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tiendas",
+      "database_id": "4423ad4c-5ee0-4ea4-ace7-f0e56de90246"
+    }
+  ],
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
