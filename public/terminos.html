@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Términos de uso · Adzo</title>
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Gabarito:wght@800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F6F4;color:#1c2411;font:16px/1.7 "Sora",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1,h2{font-family:"Gabarito",system-ui,sans-serif;font-weight:800;line-height:1.1;color:#5B6E2C}
+h1{font-size:38px;margin:18px 0 4px}h2{font-size:22px;margin:30px 0 6px}
+a{color:#5B6E2C;font-weight:600}.top{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Gabarito",sans-serif;font-size:24px}
+.note{color:#55604b;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/logo.svg" width="40" height="40" alt="">Adzo</a>
+<h1>Términos de uso</h1>
+<p class="note">Última actualización: 13 de diciembre de 2026.</p>
+
+<p>Estos términos aplican a quien crea una tienda en Adzo o la usa como empleado. Al crear la cuenta los aceptas. El servicio lo presta <b class="f-resp">el titular del servicio Adzo</b> (contacto: <span class="f-email">el correo indicado en la página principal</span>).</p>
+
+<h2>1. Qué es Adzo</h2>
+<p>Adzo es una herramienta en internet para llevar el control de una tienda: ventas, fiados, caja, inventario, gastos, proveedores y reportes. <b>No es un software contable ni emite factura electrónica</b>, y no reemplaza las obligaciones tributarias de la tienda.</p>
+
+<h2>2. Prueba gratis, precio y pago</h2>
+<ul>
+<li>Cada tienda nueva tiene <b>30 días de prueba gratis</b>, sin dar datos de pago.</li>
+<li>Después, el servicio cuesta <b>$20.000 pesos colombianos al mes</b> por tienda, pagados por adelantado. Incluye todas las funciones y los perfiles de empleados.</li>
+<li>No hay contrato de permanencia: puedes dejar de pagar cuando quieras.</li>
+<li>Si el pago no se hace, hay <b>5 días de gracia</b>. Después, la tienda queda pausada: se pueden ver los datos y descargar una copia, pero no registrar cambios hasta renovar.</li>
+<li>Los datos de una tienda pausada se conservan al menos 6 meses. Antes de borrarlos avisaremos al correo del dueño.</li>
+<li>Si el precio cambia, lo avisaremos con al menos 30 días de anticipación.</li>
+</ul>
+
+<h2>3. Tu cuenta</h2>
+<ul>
+<li>El dueño es responsable de las personas a las que da acceso y de lo que registran.</li>
+<li>Cuida tu contraseña, tu PIN y tu código de recuperación. Si crees que alguien más los conoce, cámbialos.</li>
+<li>La información que registras debe ser verdadera y tuya o de tu tienda. Si registras datos de tus clientes (por ejemplo, de fiado), debes contar con su autorización.</li>
+</ul>
+
+<h2>4. Tus datos</h2>
+<p>La información de tu tienda es tuya. Puedes descargar una copia cuando quieras desde la app. Cómo tratamos los datos personales está en la <a href="/privacidad.html">política de tratamiento de datos</a>.</p>
+
+<h2>5. Uso permitido</h2>
+<p>No se permite usar Adzo para actividades ilegales, intentar entrar a cuentas o tiendas ajenas, ni afectar el funcionamiento del servicio. Podemos suspender cuentas que lo hagan.</p>
+
+<h2>6. Disponibilidad y responsabilidad</h2>
+<p>Hacemos lo posible para que Adzo funcione siempre y para proteger los datos, con copias de recuperación. Aun así, el servicio depende de internet y de proveedores externos y puede tener fallas o pausas por mantenimiento. Revisa tu caja y tu inventario como lo harías normalmente: Adzo es una ayuda para llevar las cuentas, y las decisiones del negocio son de la tienda. En la medida en que la ley lo permita, nuestra responsabilidad se limita a lo pagado por el servicio en los últimos 3 meses. Esto no limita los derechos que te da el Estatuto del Consumidor (Ley 1480 de 2011).</p>
+
+<h2>7. Cambios y ley aplicable</h2>
+<p>Si cambiamos estos términos de forma importante, lo avisaremos dentro de la app o por correo. Estos términos se rigen por las leyes de Colombia.</p>
+<p class="note"><a href="/privacidad.html">Ver política de datos</a> · <a href="/">Volver a Adzo</a></p>
+</main>
+<script>
+fetch('/api/config').then(r=>r.json()).then(c=>{
+  if(c.responsable)document.querySelectorAll('.f-resp').forEach(e=>e.textContent=c.responsable);
+  if(c.email)document.querySelectorAll('.f-email').forEach(e=>{e.textContent='';const a=document.createElement('a');a.href='mailto:'+c.email;a.textContent=c.email;e.appendChild(a)});
+}).catch(()=>{});
+</script>
+</body>
+</html>

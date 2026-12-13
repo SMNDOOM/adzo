@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de tratamiento de datos · Adzo</title>
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Gabarito:wght@800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F6F4;color:#1c2411;font:16px/1.7 "Sora",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1,h2{font-family:"Gabarito",system-ui,sans-serif;font-weight:800;line-height:1.1;color:#5B6E2C}
+h1{font-size:38px;margin:18px 0 4px}h2{font-size:22px;margin:30px 0 6px}
+a{color:#5B6E2C;font-weight:600}.top{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Gabarito",sans-serif;font-size:24px}
+.note{color:#55604b;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/logo.svg" width="40" height="40" alt="">Adzo</a>
+<h1>Política de tratamiento de datos personales</h1>
+<p class="note">Última actualización: 13 de diciembre de 2026.</p>
+
+<p>Esta política explica cómo Adzo trata los datos personales, de acuerdo con la Ley 1581 de 2012, el Decreto 1377 de 2013 (incorporado en el Decreto 1074 de 2015) y las demás normas colombianas sobre protección de datos.</p>
+
+<h2>1. Quién es el responsable</h2>
+<p>El responsable del tratamiento de los datos de las cuentas de Adzo es <b class="f-resp">el titular del servicio Adzo</b>. Contacto: <span class="f-email">el correo indicado en la página principal de Adzo</span>.</p>
+
+<h2>2. Qué datos tratamos</h2>
+<p><b>De quienes usan Adzo (dueños y empleados de las tiendas):</b> nombre, correo electrónico, celular, nombre y datos de la tienda, contraseña y PIN (guardados cifrados, nunca en texto legible) y el registro de uso necesario para que el servicio funcione.</p>
+<p><b>Datos que la tienda registra en Adzo:</b> ventas, productos, gastos, proveedores y los datos de sus clientes de fiado (nombre, celular, saldo y abonos). Sobre estos datos, <b>la tienda es la responsable</b> y Adzo actúa como <b>encargado</b>: solo los guarda y los procesa para prestarle el servicio a la tienda, siguiendo sus instrucciones. La tienda debe contar con la autorización de sus clientes para registrar sus datos.</p>
+
+<h2>3. Para qué los usamos</h2>
+<ul>
+<li>Crear y manejar la cuenta, permitir el ingreso y proteger el acceso.</li>
+<li>Prestar el servicio: guardar y mostrar la información de la tienda en sus dispositivos.</li>
+<li>Comunicarnos sobre la cuenta, el soporte, la prueba gratis y los pagos.</li>
+<li>Cumplir obligaciones legales.</li>
+</ul>
+<p>No vendemos ni alquilamos datos personales, ni los usamos para publicidad de terceros.</p>
+
+<h2>4. Dónde se guardan</h2>
+<p>Los datos se guardan en servidores de Cloudflare, Inc., que pueden estar ubicados fuera de Colombia. Esto es una transmisión internacional de datos a un proveedor que actúa como encargado y aplica medidas de seguridad reconocidas. Al aceptar esta política, el usuario autoriza esa transmisión para los fines aquí descritos.</p>
+
+<h2>5. Derechos de los titulares</h2>
+<p>Toda persona cuyos datos estén en Adzo puede:</p>
+<ul>
+<li>Conocer, actualizar y rectificar sus datos.</li>
+<li>Pedir prueba de la autorización que dio.</li>
+<li>Ser informada sobre el uso que se les ha dado.</li>
+<li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+<li>Revocar la autorización y pedir la supresión de sus datos, cuando no exista un deber legal o contractual de conservarlos.</li>
+<li>Acceder gratis a sus datos.</li>
+</ul>
+<p>Si eres cliente de una tienda que usa Adzo y quieres consultar o borrar tus datos de fiado, puedes pedírselo directamente a la tienda, o escribirnos y se lo trasladamos.</p>
+
+<h2>6. Cómo ejercer los derechos</h2>
+<p>Escribe a <span class="f-email">el correo indicado en la página principal de Adzo</span> con tu nombre, lo que pides y un medio para responderte. Respondemos las <b>consultas</b> en máximo 10 días hábiles y los <b>reclamos</b> en máximo 15 días hábiles, prorrogables en los casos que permite la ley.</p>
+
+<h2>7. Seguridad y conservación</h2>
+<p>Las contraseñas se guardan cifradas, la conexión es segura (HTTPS) y cada tienda solo puede ver sus propios datos. Conservamos los datos mientras la cuenta esté activa. Si la cuenta se cierra, la tienda puede descargar una copia y luego pedir que se borren; también los eliminaremos cuando dejen de ser necesarios, salvo que la ley obligue a conservarlos.</p>
+
+<h2>8. Cambios</h2>
+<p>Si cambiamos esta política de forma importante, lo avisaremos dentro de Adzo o por correo antes de que el cambio aplique.</p>
+<p class="note"><a href="/terminos.html">Ver términos de uso</a> · <a href="/">Volver a Adzo</a></p>
+</main>
+<script>
+fetch('/api/config').then(r=>r.json()).then(c=>{
+  if(c.responsable)document.querySelectorAll('.f-resp').forEach(e=>e.textContent=c.responsable);
+  if(c.email)document.querySelectorAll('.f-email').forEach(e=>{e.textContent='';const a=document.createElement('a');a.href='mailto:'+c.email;a.textContent=c.email;e.appendChild(a)});
+}).catch(()=>{});
+</script>
+</body>
+</html>

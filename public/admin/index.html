@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Adzo</title>
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Gabarito:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F3F6F4;color:#1c2411;font:15px/1.5 "Sora",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:"Gabarito",system-ui,sans-serif;font-weight:800;color:#5B6E2C;font-size:32px;margin:0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+input,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+input{border:1.5px solid #dbe2d6;padding:8px 12px;width:min(360px,100%)}
+button{border:1.5px solid #1c2411;background:#fff;padding:6px 12px;cursor:pointer;font-weight:600}
+button.pri{background:#FF5A22;border-color:#FF5A22;color:#fff}
+.figs{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 18px}
+.figs div{border-top:3px solid #5B6E2C;padding-top:4px}.figs b{display:block;font-family:"Gabarito",sans-serif;font-size:28px}
+.t{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+.t small{color:#55604b;display:block}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;color:#fff}
+.activo{background:#5B6E2C}.gracia{background:#9a5b00}.vencido{background:#FF5A22}.prueba{background:#7D8D39}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.msg{background:#fff;border-left:4px solid #FF5A22;padding:10px 14px;border-radius:8px;margin:10px 0}
+@media(max-width:760px){.t{grid-template-columns:minmax(0,1fr)}.acts{justify-content:start}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Panel de Adzo</h1><span id="who"></span></div>
+<form id="lf" style="display:flex;gap:8px;flex-wrap:wrap"><input id="k" type="password" placeholder="Clave del panel" autocomplete="current-password" required><button class="pri">Entrar</button></form>
+<div id="out"></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=t=>t?new Date(t).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'}):'—';
+let key='';try{key=sessionStorage.getItem('adzo-admin')||''}catch(e){}
+async function api(p,opt={}){const r=await fetch('/api/admin/'+p,{method:opt.method||'GET',headers:{'content-type':'application/json','x-app':'1','x-admin':key},body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Error '+r.status),{status:r.status});return d}
+async function load(msg){
+  try{
+    const d=await api('tiendas');$('#lf').style.display='none';
+    const T=d.tiendas,act=T.filter(t=>t.estado!=='vencido'&&!t.enPrueba).length;
+    $('#out').innerHTML=(msg||'')+`<div class="figs"><div>Tiendas<b>${T.length}</b></div><div>En prueba<b>${T.filter(t=>t.enPrueba&&t.estado!=='vencido').length}</b></div><div>Pagando<b>${act}</b></div><div>Ingreso al mes<b>$${(act*d.precio).toLocaleString('es-CO')}</b></div></div>`+
+    T.map(t=>`<div class="t"><div><b>${esc(t.nombre)}</b> <small>${esc(t.dueno||'')} · ${esc(t.email||'sin correo')} · código ${esc(t.codigo)}</small><small>Creada ${fd(t.creada)} · ${t.ventas} ventas · último uso ${fd(t.ultimo)}</small></div>
+    <div><span class="pill ${t.estado==='activo'&&t.enPrueba?'prueba':t.estado}">${t.estado==='activo'?(t.enPrueba?'En prueba':'Al día'):t.estado==='gracia'?'En gracia':'Pausada'}</span><small>${t.estado==='activo'?'Hasta':'Venció'} ${fd(t.vence)}</small></div>
+    <div class="acts"><button data-a="pago" data-id="${esc(t.id)}" data-m="1">+1 mes</button><button data-a="pago" data-id="${esc(t.id)}" data-m="12">+12 meses</button><button data-a="pago" data-id="${esc(t.id)}" data-m="-1">−1 mes</button><button data-a="reset" data-id="${esc(t.id)}" data-n="${esc(t.nombre)}">Nueva contraseña</button></div></div>`).join('')||'<p>Aún no hay tiendas.</p>';
+    $('#who').innerHTML='<button id="out-btn">Salir</button>';
+  }catch(e){$('#lf').style.display='flex';$('#out').innerHTML=`<p class="msg">${esc(e.message)}</p>`}
+}
+$('#lf').addEventListener('submit',e=>{e.preventDefault();key=$('#k').value;try{sessionStorage.setItem('adzo-admin',key)}catch(x){};load()});
+document.addEventListener('click',async e=>{
+  if(e.target.id==='out-btn'){key='';try{sessionStorage.removeItem('adzo-admin')}catch(x){};location.reload();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a==='pago'){b.disabled=true;try{await api('pago',{method:'POST',body:{tienda_id:b.dataset.id,meses:+b.dataset.m}});load(`<p class="msg">Listo: ${b.dataset.m>0?'+':''}${b.dataset.m} mes(es) registrados.</p>`)}catch(err){alert(err.message)}}
+  if(b.dataset.a==='reset'){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='¿Seguro? Toca otra vez';return}
+    try{const d=await api('reset',{method:'POST',body:{tienda_id:b.dataset.id}});load(`<p class="msg">Contraseña temporal para <b>${esc(d.email)}</b> (${esc(b.dataset.n)}): <b style="font-size:20px;user-select:all">${esc(d.temporal)}</b><br>Envíasela al dueño y pídele que la cambie en Perfiles apenas entre.</p>`)}catch(err){$('#out').insertAdjacentHTML('afterbegin',`<p class="msg">${esc(err.message)}</p>`)}}
+});
+if(key)load();
+}
+</script>
+</body>
+</html>
